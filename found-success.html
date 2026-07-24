@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Report Submitted Successfully</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-container">
+    
+    <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 24px; text-align: center;">
+        
+        <div style="width: 72px; height: 72px; border-radius: 50%; background-color: rgba(14, 165, 160, 0.1); border: 2px solid rgba(14, 165, 160, 0.2); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; color: var(--accent-teal-dark); animation: floatIcon 3.5s ease-in-out infinite;">
+            <i data-lucide="package-check" style="width: 36px; height: 36px; stroke-width: 2;"></i>
+        </div>
+
+        <h2 style="font-size: 22px; color: var(--primary-navy); margin-bottom: 12px; font-weight: 700;">Report Received</h2>
+        <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px; max-width: 280px;">
+            Your found report has been registered! 
+        </p>
+        <div style="background-color: var(--bg-light); border: 1px solid rgba(30, 42, 120, 0.05); border-radius: var(--radius-md); padding: 16px; font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 32px; max-width: 320px;">
+            <i data-lucide="info" style="width: 16px; height: 16px; color: var(--primary-navy); display: inline-block; vertical-align: middle; margin-right: 4px;"></i>
+            Please submit the physical item to the <strong>Campus Lost & Found Incharge Office</strong> at your earliest convenience.
+        </div>
+        
+        <a href="index.html" style="text-decoration: none; width: 100%;">
+            <button class="primary-btn">
+                <i data-lucide="home" style="width: 16px; height: 16px;"></i> Return Home
+            </button>
+        </a>
+
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="active">
+            <i data-lucide="home" style="width: 18px; height: 18px; stroke-width: 2;"></i>
+            <span>Home</span>
+        </a>
+        <a href="my-reports.html">
+            <i data-lucide="file-text" style="width: 18px; height: 18px; stroke-width: 2;"></i>
+            <span>My Reports</span>
+        </a>
+        <a href="admin.php">
+            <i data-lucide="shield-check" style="width: 18px; height: 18px; stroke-width: 2;"></i>
+            <span>Admin</span>
+        </a>
+    </nav>
+
+</div>
+
+<!-- Lucide Icons CDN -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

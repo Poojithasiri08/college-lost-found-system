@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Report Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <header class="page-header">
+        <h2>Report Details</h2>
+        <p>Item detailed verification card</p>
+    </header>
+
+    <section class="details-section" style="padding: 20px;">
+
+        <div class="details-card" style="margin-bottom: 0;">
+            <div class="report-header" style="margin-bottom: 12px;">
+                <h3 style="font-size: 20px; font-weight: 700; color: var(--primary-navy);">Black Wallet</h3>
+                <span class="status-badge lost">Lost</span>
+            </div>
+
+            <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px; display: flex; flex-direction: column; gap: 8px;">
+                <p><i data-lucide="map-pin" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 6px; color: var(--primary-navy);"></i> <strong>Location:</strong> Library 2nd Floor</p>
+                <p><i data-lucide="calendar" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 6px; color: var(--primary-navy);"></i> <strong>Date:</strong> 20 Feb 2026</p>
+                <p><i data-lucide="clock" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 6px; color: var(--primary-navy);"></i> <strong>Time:</strong> 2:30 PM</p>
+                <p><i data-lucide="info" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 6px; color: var(--primary-navy);"></i> <strong>Description:</strong> Brown leather wallet with college ID card inside.</p>
+                <p><i data-lucide="phone" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 6px; color: var(--primary-navy);"></i> <strong>Contact:</strong> 9876543210</p>
+            </div>
+
+            <button class="primary-btn">
+                <i data-lucide="message-square" style="width: 16px; height: 16px;"></i> Contact Admin
+            </button>
+        </div>
+
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html">
+            <i data-lucide="home" style="width: 18px; height: 18px; stroke-width: 2;"></i>
+            <span>Home</span>
+        </a>
+        <a href="my-reports.html">
+            <i data-lucide="file-text" style="width: 18px; height: 18px; stroke-width: 2;"></i>
+            <span>My Reports</span>
+        </a>
+        <a href="admin.php">
+            <i data-lucide="shield-check" style="width: 18px; height: 18px; stroke-width: 2;"></i>
+            <span>Admin</span>
+        </a>
+    </nav>
+
+</div>
+
+<!-- Lucide Icons CDN -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

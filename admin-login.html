@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <header class="hero-header">
+            <div class="hero-icon">
+                <i data-lucide="shield-check" style="width: 28px; height: 28px; stroke-width: 2;"></i>
+            </div>
+            <h2 class="hero-title">Admin Login</h2>
+            <p class="hero-subtitle">Authorized administrators only</p>
+        </header>
+
+        <section class="form-section">
+            <form action="admin-login.php" method="POST">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter Username" required autocomplete="username">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter Password" required autocomplete="current-password">
+                </div>
+
+                <button class="primary-btn" type="submit">
+                    <i data-lucide="log-in" style="width: 16px; height: 16px; stroke-width: 2.5;"></i> Login to Dashboard
+                </button>
+
+            </form>
+        </section>
+
+        <div style="padding: 24px; text-align: center; font-size: 12px; color: var(--text-secondary); background-color: var(--bg-light); border-top: 1px solid rgba(30, 42, 120, 0.05); margin-top: auto;">
+            <p><i data-lucide="lock" style="width: 12px; height: 12px; display: inline-block; vertical-align: middle; margin-right: 4px; color: var(--accent-coral);"></i> Access restricted to SRGEC administrators.</p>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="index.html">
+                <i data-lucide="home" style="width: 18px; height: 18px; stroke-width: 2;"></i>
+                <span>Home</span>
+            </a>
+            <a href="my-reports.html">
+                <i data-lucide="file-text" style="width: 18px; height: 18px; stroke-width: 2;"></i>
+                <span>My Reports</span>
+            </a>
+            <a href="admin.php" class="active">
+                <i data-lucide="shield-check" style="width: 18px; height: 18px; stroke-width: 2;"></i>
+                <span>Admin</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

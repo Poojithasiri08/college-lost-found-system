@@ -1,3 +1,11 @@
+<?php
+session_start();
+
+if(!isset($_SESSION['user_id'])){
+    header("Location: login.html");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,19 +40,39 @@
             <input type="hidden" name="extra_details" value="">
 
             <div class="form-group">
-                <label for="name">Full Name</label>
-                <input type="text" id="name" name="name" placeholder="e.g. Jane Smith" required>
-            </div>
+    <label for="name">Full Name</label>
+    <input type="text"
+           id="name"
+           name="name"
+           value="<?php echo htmlspecialchars($_SESSION['name']); ?>"
+           readonly>
+</div>
 
             <div class="form-group">
-                <label for="roll_no">Roll Number</label>
-                <input type="text" id="roll_no" name="roll_no" placeholder="e.g. 21XX1A0502" required>
-            </div>
+    <label for="roll_no">Roll Number</label>
+    <input type="text"
+           id="roll_no"
+           name="roll_no"
+           value="<?php echo htmlspecialchars($_SESSION['roll_no']); ?>"
+           readonly>
+</div>
 
             <div class="form-group">
-                <label for="phone">Phone Number</label>
-                <input type="tel" id="phone" name="phone" placeholder="e.g. 9876543210" required>
-            </div>
+    <label for="phone">Phone Number</label>
+    <input type="tel"
+           id="phone"
+           name="phone"
+           value="<?php echo htmlspecialchars($_SESSION['phone']); ?>"
+           readonly>
+</div>
+
+<div class="form-group">
+    <label for="email">College Email</label>
+    <input type="email"
+           id="email"
+           value="<?php echo htmlspecialchars($_SESSION['email']); ?>"
+           readonly>
+</div>
 
             <div class="form-group" style="margin-bottom: 24px;">
                 <label for="image">Upload Reference/Item Image</label>
@@ -66,11 +94,12 @@
     lucide.createIcons();
 
     document.getElementById("type").value = sessionStorage.getItem("type");
-    document.getElementById("item_name").value = sessionStorage.getItem("item_name");
-    document.getElementById("description").value = sessionStorage.getItem("description");
-    document.getElementById("location").value = sessionStorage.getItem("location");
-    document.getElementById("date").value = sessionStorage.getItem("date");
-    document.getElementById("time").value = sessionStorage.getItem("time");
+document.getElementById("item_name").value = sessionStorage.getItem("item_name");
+document.getElementById("description").value = sessionStorage.getItem("description");
+document.getElementById("location").value = sessionStorage.getItem("location");
+document.getElementById("date").value = sessionStorage.getItem("date");
+document.getElementById("time").value = sessionStorage.getItem("time");
+document.getElementById("extra_details").value = sessionStorage.getItem("extra_details");
 </script>
 
 </body>

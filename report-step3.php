@@ -1,3 +1,11 @@
+<?php
+session_start();
+
+if(!isset($_SESSION['user_id'])){
+    header("Location: login.html");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,7 +29,7 @@
     </div>
 
     <section class="form-section">
-        <form action="report-step4.html">
+        <form action="report-step4.php">
             
             <div class="form-group" style="margin-bottom: 24px;">
                 <label for="extra_details">Identification Marks / Special Details</label>

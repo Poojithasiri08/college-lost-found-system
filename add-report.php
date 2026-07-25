@@ -1,4 +1,5 @@
 <?php
+session_start();
 include 'db.php';
 
 // Get form data
@@ -9,9 +10,9 @@ $location = $_POST['location'];
 $date = $_POST['date'];
 $time = $_POST['time'];
 
-$name = $_POST['name'];
-$roll_no = $_POST['roll_no'];
-$phone = $_POST['phone'];
+$name = $_SESSION['name'];
+$roll_no = $_SESSION['roll_no'];
+$phone = $_SESSION['phone'];
 $extra_details = $_POST['extra_details'];
 
 // Upload image

@@ -1,41 +1,48 @@
+<?php
+session_start();
+
+if(!isset($_SESSION['user_id'])){
+    header("Location: login.html");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Report Lost Item - Step 1</title>
+    <title>Report Lost Item - Step 2</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
 <div class="app-container">
 
     <header class="page-header">
         <h2>Report Lost Item</h2>
-        <p>Step 1 of 4: Describe the item</p>
+        <p>Step 2 of 4: Location & Time details</p>
     </header>
 
     <div class="progress-bar">
-        <div class="progress" style="width:25%"></div>
+        <div class="progress" style="width:50%"></div>
     </div>
 
     <section class="form-section">
-        <form action="report-step2.html">
-            
+        <form action="report-step3.php">
+
             <div class="form-group">
-                <label for="itemName">Item Name</label>
-                <input type="text" id="itemName" name="item_name" placeholder="e.g. Leather Wallet, iPhone 13" required>
+                <label for="location">Where did you lose it?</label>
+                <input type="text" id="location" name="location" placeholder="e.g. Library 2nd floor, Canteen" required>
             </div>
 
             <div class="form-group">
-                <label for="itemColor">Color</label>
-                <input type="text" id="itemColor" name="color" placeholder="e.g. Brown, Matte Black" required>
+                <label for="date">Date Lost</label>
+                <input type="date" id="date" name="date" required>
             </div>
 
             <div class="form-group" style="margin-bottom: 24px;">
-                <label for="description">Item Description</label>
-                <textarea id="description" name="description" rows="4" placeholder="Mention tags, decals, scratches, size, brand, etc." required></textarea>
+                <label for="time">Approximate Time</label>
+                <input type="time" id="time" name="time" required>
             </div>
 
             <button type="submit" class="primary-btn">
@@ -53,14 +60,10 @@
     lucide.createIcons();
 
     document.querySelector("form").addEventListener("submit", function () {
-        sessionStorage.setItem("type", "lost");
-        sessionStorage.setItem("item_name", document.getElementById("itemName").value);
-        
-        let color = document.getElementById("itemColor").value;
-        let desc = document.getElementById("description").value;
-        sessionStorage.setItem("description", desc + (color ? " [Color: " + color + "]" : ""));
+        sessionStorage.setItem("location", document.getElementById("location").value);
+        sessionStorage.setItem("date", document.getElementById("date").value);
+        sessionStorage.setItem("time", document.getElementById("time").value);
     });
 </script>
-
 </body>
 </html>

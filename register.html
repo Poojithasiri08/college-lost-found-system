@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <header class="hero-header">
+
+            <div class="hero-icon">
+                <i data-lucide="user-plus" style="width:28px;height:28px;"></i>
+            </div>
+
+            <h2 class="hero-title">Student Registration</h2>
+
+            <p class="hero-subtitle">
+                Create your Campus Lost & Found account
+            </p>
+
+        </header>
+
+        <section class="form-section">
+
+            <form action="register.php" method="POST" onsubmit="return validateForm()">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" required placeholder="Enter your Full Name">
+                </div>
+
+                <div class="form-group">
+                    <label>College Email</label>
+                    <input type="email" id="email" name="email" required placeholder="23481A05C0@gecgudlavallerumic.in">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="phone" name="phone" maxlength="10" required placeholder="9876543210">
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Create Password">
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirm" required placeholder="Confirm Password">
+                </div>
+
+                <button class="primary-btn" type="submit">
+
+                    <i data-lucide="user-plus" style="width:16px;height:16px;"></i>
+
+                    Register
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <div style="padding:20px;text-align:center;">
+
+            Already Registered?
+
+            <br><br>
+
+            <a href="login.html">
+
+                Login Here
+
+            </a>
+
+        </div>
+
+        <nav class="bottom-nav">
+
+            <a href="index.html">
+                <i data-lucide="home"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="my-reports.html">
+                <i data-lucide="file-text"></i>
+                <span>My Reports</span>
+            </a>
+
+            <a href="admin-login.html">
+                <i data-lucide="shield-check"></i>
+                <span>Admin</span>
+            </a>
+
+        </nav>
+
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+
+        lucide.createIcons();
+
+        function validateForm() {
+
+            let email = document.getElementById("email").value.trim();
+
+            let phone = document.getElementById("phone").value.trim();
+
+            let password = document.getElementById("password").value;
+
+            let confirm = document.getElementById("confirm").value;
+
+            if (!email.endsWith("@gecgudlavallerumic.in")) {
+
+                alert("Use your College Email ID.");
+
+                return false;
+
+            }
+
+            if (!/^[0-9]{10}$/.test(phone)) {
+
+                alert("Phone Number must contain exactly 10 digits.");
+
+                return false;
+
+            }
+
+            if (password.length < 6) {
+
+                alert("Password must be at least 6 characters.");
+
+                return false;
+
+            }
+
+            if (password != confirm) {
+
+                alert("Passwords do not match.");
+
+                return false;
+
+            }
+
+            return true;
+
+        }
+
+        document.getElementById("phone").addEventListener("input", function () {
+
+            this.value = this.value.replace(/\D/g, '');
+
+        });
+
+    </script>
+
+</body>
+
+</html>

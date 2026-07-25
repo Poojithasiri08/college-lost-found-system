@@ -1,3 +1,8 @@
+<?php
+session_start();
+
+$loggedIn = isset($_SESSION['user_id']);
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -26,6 +31,16 @@
                 <h1>Campus Recovery</h1>
                 <p>Secure. Report. Recover. Your official portal to find and return lost campus belongings.</p>
                 <a href="#actions" class="btn-primary">Get Started</a>
+                <?php if($loggedIn){ ?>
+
+<br><br>
+
+<a href="logout.php" class="btn-primary"
+style="background:#dc3545;">
+Logout
+</a>
+
+<?php } ?>
             </div>
         </header>
 
@@ -36,14 +51,14 @@
                 <i data-lucide="search" style="width: 32px; height: 32px; stroke-width: 1.75;"></i>
                 <h2>Report Lost</h2>
                 <p>Lost a personal item? File a report with descriptive marks to help search for it.</p>
-                <a href="report-step1.html" class="btn-card">Report Now</a>
+                <a href="<?php echo $loggedIn ? 'report-step1.php' : 'login.html'; ?>" class="btn-card">Report Now</a>
             </div>
 
             <div class="card found">
                 <i data-lucide="package" style="width: 32px; height: 32px; stroke-width: 1.75;"></i>
                 <h2>Report Found</h2>
                 <p>Found something on campus? Submit a claim to match and return it to its owner.</p>
-                <a href="found-step1.html" class="btn-card">Submit Item</a>
+                <a href="<?php echo $loggedIn ? 'found-step1.php' : 'login.html'; ?>" class="btn-card">Submit Item</a>
             </div>
 
         </section>
@@ -104,14 +119,25 @@
                 <i data-lucide="home" style="width: 18px; height: 18px; stroke-width: 2;"></i>
                 <span>Home</span>
             </a>
-            <a href="my-reports.html">
-                <i data-lucide="file-text" style="width: 18px; height: 18px; stroke-width: 2;"></i>
-                <span>My Reports</span>
-            </a>
-            <a href="admin.php">
-                <i data-lucide="shield-check" style="width: 18px; height: 18px; stroke-width: 2;"></i>
-                <span>Admin</span>
-            </a>
+            <?php if($loggedIn){ ?>
+
+<a href="my-reports.php">
+    <i data-lucide="file-text"></i>
+    <span>My Reports</span>
+</a>
+
+<?php } else { ?>
+
+<a href="login.html">
+    <i data-lucide="log-in"></i>
+    <span>Login</span>
+</a>
+
+<?php } ?>
+            <a href="admin-login.html">
+    <i data-lucide="shield-check"></i>
+    <span>Admin</span>
+</a>
         </nav>
 
     </div>

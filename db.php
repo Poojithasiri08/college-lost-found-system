@@ -1,7 +1,14 @@
 <?php
-$conn = new mysqli("localhost", "root", "", "lost_found_db");
+
+$host = "localhost";
+$user = "root";
+$password = "";
+$database = "lost_found_db";
+
+$conn = new mysqli($host, $user, $password, $database);
 
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
+
 ?>
